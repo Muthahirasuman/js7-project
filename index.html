@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Muthahira's Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    .light-mode {
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    .dark-mode {
+      background: url('https://images.unsplash.com/photo-1503264116251-35a269479413') no-repeat center center/cover;
+      color: white;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: rgba(0, 0, 0, 0.6);
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .light-mode .container {
+      background-color: #ffffff;
+    }
+
+    img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    .btn {
+      margin: 15px 10px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn.green {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    .btn.yellow {
+      background-color: #ffcc00;
+      color: black;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .section {
+      text-align: left;
+      margin-top: 30px;
+    }
+
+    .section h2 {
+      color: #ffcc00;
+    }
+
+    .light-mode .section h2 {
+      color: #333;
+    }
+
+    .section ul {
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+
+    .projects {
+      margin-top: 10px;
+    }
+
+    .project-card {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 10px;
+    }
+
+    .light-mode .project-card {
+      background-color: #eee;
+    }
+  </style>
+</head>
+<body class="dark-mode">
+  <div class="container">
+    <img src="https://i.pravatar.cc/150?img=47" alt="Muthahira's Avatar">
+    <h1>Hello, I'm Muthahira Suman</h1>
+    <p>A passionate web developer learning JavaScript, HTML, and CSS. I love building cool things!</p>
+
+    <button class="btn green" onclick="hireMe()">Hire Me</button>
+    <button class="btn yellow" onclick="toggleMode()">Toggle Dark/Light</button>
+    <a href="resume.pdf" download class="btn green">Download Resume</a>
+
+    <div class="section">
+      <h2>Skills</h2>
+      <ul>
+        <li>HTML5, CSS3, JavaScript</li>
+        <li>Responsive Design</li>
+        <li>API Integration</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Projects</h2>
+      <div id="projects" class="projects"></div>
+    </div>
+
+    <div class="section">
+      <h2>Contact</h2>
+      <p>Email: muthahira@example.com</p>
+      <p>Phone: +91 98765 43210</p>
+    </div>
+  </div>
+
+  <script>
+    function hireMe() {
+      alert("Thank you for your interest! Muthahira will contact you soon.");
+    }
+
+    function toggleMode() {
+      document.body.classList.toggle('light-mode');
+      document.body.classList.toggle('dark-mode');
+    }
+
+    const projectData = [
+      { name: "Memory Card Game", description: "A fun memory matching game using JavaScript." },
+      { name: "Recipe Finder", description: "Search recipes and get ingredients using a food API." },
+      { name: "Movie & Anime Search", description: "Search movies using OMDb and Jikan APIs." },
+    ];
+
+    const projectContainer = document.getElementById("projects");
+    projectData.forEach(project => {
+      const card = document.createElement("div");
+      card.className = "project-card";
+      card.innerHTML = `<strong>${project.name}</strong><p>${project.description}</p>`;
+      projectContainer.appendChild(card);
+    });
+  </script>
+</body>
+</html>
